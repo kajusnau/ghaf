@@ -88,8 +88,9 @@
     };
 
     # A set of useful nix packages and utilities for ghaf
+    # TODO: point at github:tiiuae/ghafpkgs once the ghaf-vm-applet PR lands (URL pending).
     ghafpkgs = {
-      url = "github:tiiuae/ghafpkgs";
+      url = "github:kajusnau/ghafpkgs/feat/ghaf-vm-applet";
       inputs = {
         nixpkgs.follows = "nixpkgs";
         flake-parts.follows = "flake-parts";

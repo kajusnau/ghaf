@@ -230,6 +230,15 @@ in
       ) enabledVms;
 
       cosmic = {
+        balloonedVms = lib.listToAttrs (
+          map (vm: {
+            name = "${vm.name}-vm";
+            value = {
+              base = vm.mem;
+              max = vm.mem * (vm.balloonRatio + 1);
+            };
+          }) (lib.filter (vm: vm.balloonRatio > 0) (lib.attrValues enabledVms))
+        );
         securityContext.rules = map (vm: {
           identifier = vm.name;
           color = vm.borderColor;
