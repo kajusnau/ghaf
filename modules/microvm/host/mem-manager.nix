@@ -55,6 +55,8 @@ in
               description = "Manage MicroVM '${name}' memory levels";
               after = [ "microvm@${name}.service" ];
               requires = [ "microvm@${name}.service" ];
+              # requires stops it with the VM; this starts it again when the VM is started.
+              wantedBy = [ "microvm@${name}.service" ];
               serviceConfig = {
                 Type = "simple";
                 WorkingDirectory = "${config.microvm.stateDir}/${name}";
