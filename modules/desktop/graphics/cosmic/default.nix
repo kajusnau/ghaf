@@ -105,6 +105,12 @@ in
       };
     };
 
+    balloonedVms = mkOption {
+      type = types.attrsOf (types.attrsOf types.int);
+      default = { };
+      description = "VMs with memory ballooning and their base and maximum memory in MiB, shown in the monitor applet.";
+    };
+
     securityContext = mkOption {
       type = types.submodule {
         options = {
@@ -176,6 +182,7 @@ in
           "com.system76.CosmicAppletInputSources"
           "com.system76.CosmicAppletStatusArea"
           "ae.tii.GhafAppletDevices"
+          "ae.tii.GhafAppletMonitor"
           "com.system76.CosmicAppletTiling"
           "com.system76.CosmicAppletNetwork"
           "com.system76.CosmicAppletBluetooth"
@@ -224,6 +231,7 @@ in
           "com.system76.CosmicAppletInputSources"
           "com.system76.CosmicAppletStatusArea"
           "ae.tii.GhafAppletDevices"
+          "ae.tii.GhafAppletMonitor"
           "com.system76.CosmicAppletTiling"
           "com.system76.CosmicAppletNetwork"
           "com.system76.CosmicAppletBluetooth"
@@ -391,6 +399,22 @@ in
           ghaf-wallpapers
           grim # promptless screenshot for test automation
           ghaf-applet-devices
+          # The admin address and TLS paths are per-build, so they cannot live in the package's desktop file.
+          (pkgs.symlinkJoin {
+            name = "ghaf-applet-monitor-wrapped";
+            paths = [ pkgs.ghaf-applet-monitor ];
+            nativeBuildInputs = [ pkgs.makeWrapper ];
+            postBuild = ''
+              wrapProgram $out/bin/ghaf-applet-monitor --add-flags "${config.ghaf.givc.cliArgs}${
+                lib.optionalString (cfg.balloonedVms != { })
+                  " --ballooned ${
+                     lib.concatStringsSep "," (
+                       lib.mapAttrsToList (name: m: "${name}=${toString m.max}:${toString m.base}") cfg.balloonedVms
+                     )
+                   }"
+              }"
+            '';
+          })
           (import ../launchers-pkg.nix { inherit pkgs config lib; })
         ]
         ++ [ (lib.hiPrio ghaf-cosmic-config) ];
