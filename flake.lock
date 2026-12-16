@@ -411,15 +411,16 @@
         ]
       },
       "locked": {
-        "lastModified": 1797257259,
-        "narHash": "sha256-GzEZ/mc6cqnZycYg7dadMZPeCxSfdPY871PXlR1lkmU=",
-        "owner": "tiiuae",
+        "lastModified": 1797417513,
+        "narHash": "sha256-2x0Duv54HvTCeQIhQAX5Qf+x2A+qx0VKpl0kewNB5EY=",
+        "owner": "kajusnau",
         "repo": "ghafpkgs",
-        "rev": "463aa8da67b3604331f09d27bb701e6751bf8fa3",
+        "rev": "8051bdede4e0181fa3224dd926ab10a5d27518a9",
         "type": "github"
       },
       "original": {
-        "owner": "tiiuae",
+        "owner": "kajusnau",
+        "ref": "feat/ghaf-applet-monitor",
         "repo": "ghafpkgs",
         "type": "github"
       }

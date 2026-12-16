@@ -23,6 +23,6 @@ in
     # The ghaf-kill-switch command. It blocks devices by detaching the
     # passthrough devices tagged audio, net, cam and bt through the device
     # manager API.
-    environment.systemPackages = [ pkgs.ghaf-device-applet ];
+    environment.systemPackages = [ pkgs.ghaf-applet-devices ];
   };
 }

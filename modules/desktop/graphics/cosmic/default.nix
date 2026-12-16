@@ -175,7 +175,7 @@ in
         right = [
           "com.system76.CosmicAppletInputSources"
           "com.system76.CosmicAppletStatusArea"
-          "ae.tii.CosmicAppletDevices"
+          "ae.tii.GhafAppletDevices"
           "com.system76.CosmicAppletTiling"
           "com.system76.CosmicAppletNetwork"
           "com.system76.CosmicAppletBluetooth"
@@ -223,7 +223,7 @@ in
         right = [
           "com.system76.CosmicAppletInputSources"
           "com.system76.CosmicAppletStatusArea"
-          "ae.tii.CosmicAppletDevices"
+          "ae.tii.GhafAppletDevices"
           "com.system76.CosmicAppletTiling"
           "com.system76.CosmicAppletNetwork"
           "com.system76.CosmicAppletBluetooth"
@@ -390,7 +390,7 @@ in
         [
           ghaf-wallpapers
           grim # promptless screenshot for test automation
-          ghaf-device-applet
+          ghaf-applet-devices
           (import ../launchers-pkg.nix { inherit pkgs config lib; })
         ]
         ++ [ (lib.hiPrio ghaf-cosmic-config) ];
