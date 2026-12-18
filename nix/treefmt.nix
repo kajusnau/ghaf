@@ -106,6 +106,7 @@
             "*.md"
             "*.mdx"
             "*.toml"
+            "docs/public/demo/*.html" # Single-file demo with an embedded minified three.js
           ];
         };
       };
